@@ -1,0 +1,454 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+.font-bangla {
+  font-family: 'Hind Siliguri', sans-serif;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 15%;
+
+    --primary: 198 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 96%;
+    --secondary-foreground: 220 20% 15%;
+
+    --muted: 220 15% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 198 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 198 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom Brand Colors */
+    --gold: 198 100% 50%;
+    --gold-light: 198 100% 62%;
+    --navy: 0 0% 8%;
+    --navy-light: 0 0% 16%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 0% / 0.85), hsl(0 0% 10% / 0.7));
+    --gradient-gold: linear-gradient(135deg, hsl(198 100% 50%), hsl(198 100% 62%));
+    --gradient-primary: linear-gradient(135deg, hsl(198 100% 50%), hsl(198 100% 62%));
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px hsl(220 20% 15% / 0.08);
+    --shadow-card-hover: 0 8px 30px hsl(220 20% 15% / 0.15);
+    --shadow-button: 0 4px 15px hsl(198 100% 50% / 0.3);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 195 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 43 93% 54%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 195 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+
+  /* Removed cursor: none to use original mouse cursor */
+
+  /* button,
+  a,
+  input,
+  textarea,
+  select {
+    cursor: none;
+  } */
+}
+
+/* ============================================
+   SUBTLE HERO SKY ATMOSPHERE
+============================================ */
+.hero-sky-background {
+  isolation: isolate;
+}
+
+.hero-sky-background::before,
+.hero-sky-background::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+}
+
+.hero-sky-background::before {
+  z-index: 0;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(12, 88, 150, 0.1),
+      rgba(93, 190, 232, 0.08) 48%,
+      rgba(15, 75, 125, 0.1)
+    );
+  background-size: 180% 180%;
+  animation: heroSkyFlow 32s ease-in-out infinite;
+  will-change: background-position;
+}
+
+.hero-sky-background::after {
+  z-index: 1;
+  background:
+    radial-gradient(
+      ellipse at 22% 20%,
+      rgba(194, 238, 255, 0.16) 0%,
+      rgba(132, 211, 241, 0.06) 24%,
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 82% 72%,
+      rgba(5, 68, 120, 0.12) 0%,
+      transparent 48%
+    );
+  background-size: 125% 125%, 135% 135%;
+  animation: heroSkyLight 38s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@keyframes heroSkyFlow {
+  0%,
+  100% { background-position: 0% 45%; }
+  50% { background-position: 100% 55%; }
+}
+
+@keyframes heroSkyLight {
+  0%,
+  100% { background-position: 0% 0%, 100% 100%; }
+  50% { background-position: 22% 12%, 78% 88%; }
+}
+
+/* ============================================
+   CONTINUOUS CLOUD MOVEMENT
+============================================ */
+.hero-cloud {
+  position: absolute;
+  z-index: 1;
+  width: 46vw;
+  height: 110px;
+  border-radius: 100px;
+  background: rgba(17, 184, 255, 0.932);
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+.hero-cloud::before,
+.hero-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(6, 180, 255, 0.747);
+}
+
+.hero-cloud::before {
+  width: 150px;
+  height: 150px;
+  left: 15%;
+  top: -70px;
+}
+
+.hero-cloud::after {
+  width: 125px;
+  height: 125px;
+  right: 15%;
+  top: -55px;
+}
+
+.hero-cloud-3 {
+  bottom: 7%;
+  left: -55%;
+  opacity: 0.3;
+  animation: cloudMove 9s linear infinite;
+}
+
+.hero-cloud-4 {
+  bottom: -1%;
+  left: -55%;
+  opacity: 0.5;
+  animation: cloudMove 12s linear infinite -5s;
+}
+
+@keyframes cloudMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(160vw); }
+}
+
+@media (max-width: 768px) {
+  .hero-cloud-3,
+  .hero-cloud-4 {
+    width: 100vw;
+    height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sky-background::before,
+  .hero-sky-background::after,
+  .hero-cloud-3,
+  .hero-cloud-4 {
+    animation: none;
+  }
+}
+
+
+
+
+  @layer components {
+    .btn-primary {
+      @apply bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium transition-colors duration-300 hover:shadow-lg;
+    }
+
+    .btn-outline-gold {
+      @apply border-2 border-accent text-accent px-6 py-3 rounded-full font-medium transition-colors duration-300 hover:bg-accent hover:text-accent-foreground;
+    }
+
+    .btn-hero-primary {
+      @apply bg-accent text-accent-foreground px-8 py-4 rounded-full font-semibold transition-colors duration-300 hover:shadow-lg inline-flex items-center gap-2;
+    }
+
+    .btn-hero-secondary {
+      @apply border-2 border-white/30 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:bg-white/10 hover:border-white/50;
+    }
+
+    .card-project {
+      @apply bg-card rounded-2xl overflow-hidden transition-shadow duration-300;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-project:hover {
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .custom-cursor {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .custom-cursor__outer,
+    .custom-cursor__inner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      transform: translate3d(var(--cursor-x, 0), var(--cursor-y, 0), 0) translate(-50%, -50%) scale(var(--cursor-scale, 1));
+      transition: transform 240ms ease, opacity 240ms ease, background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+      will-change: transform, opacity, background-color, border-color, box-shadow;
+    }
+
+    .custom-cursor__outer {
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(56, 189, 248, 0.08);
+      box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.08), 0 0 24px rgba(56, 189, 248, 0.16);
+      opacity: 0.9;
+      animation: cursor-glow 3.5s ease-in-out infinite alternate;
+    }
+
+    .custom-cursor__inner {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.08);
+    }
+
+    @keyframes cursor-glow {
+      from {
+        box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.08), 0 0 24px rgba(56, 189, 248, 0.16);
+        transform: translate3d(var(--cursor-x, 0), var(--cursor-y, 0), 0) translate(-50%, -50%) scale(1);
+      }
+
+      to {
+        box-shadow: 0 0 0 16px rgba(56, 189, 248, 0.12), 0 0 36px rgba(56, 189, 248, 0.22);
+        transform: translate3d(var(--cursor-x, 0), var(--cursor-y, 0), 0) translate(-50%, -50%) scale(1.05);
+      }
+    }
+
+    .custom-cursor__outer.cursor-hover,
+    .custom-cursor__inner.cursor-hover {
+      --cursor-scale: 1.25;
+    }
+
+    .custom-cursor__outer.cursor-hover {
+      border-color: rgba(56, 189, 248, 0.9);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .custom-cursor__inner.cursor-hover {
+      background: rgba(56, 189, 248, 0.95);
+      box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.12);
+    }
+
+    .custom-cursor__outer.cursor-pressed,
+    .custom-cursor__inner.cursor-pressed {
+      --cursor-scale: 1.5;
+    }
+
+    .custom-cursor__outer.cursor-pressed {
+      border-color: rgba(59, 130, 246, 0.95);
+      background: rgba(59, 130, 246, 0.12);
+      opacity: 0.7;
+    }
+
+    .custom-cursor__inner.cursor-pressed {
+      background: rgba(59, 130, 246, 1);
+      box-shadow: 0 0 0 10px rgba(59, 130, 246, 0.18);
+    }
+
+    .custom-cursor__outer.cursor-hidden,
+    .custom-cursor__inner.cursor-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Use runtime brand color for hover and accents when provided via inline --brand */
+    .dynamic-primary .project-name {
+      transition: color .25s ease;
+    }
+
+    .dynamic-primary:hover .project-name {
+      color: var(--brand);
+    }
+
+    .section-padding {
+      @apply py-20 md:py-28;
+    }
+
+    button:active,
+    a:active,
+    input:active,
+    textarea:active,
+    select:active {
+      transform: none !important;
+    }
+
+    .modern-hover-icon svg {
+      transition: transform 200ms ease, color 200ms ease, fill 200ms ease;
+    }
+
+    .modern-hover-icon:hover svg {
+      transform: translateX(4px) scale(1.02);
+    }
+
+    .container-custom {
+      @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .text-gradient-gold {
+      @apply bg-clip-text text-transparent;
+      background-image: var(--gradient-gold);
+    }
+
+    .navbar-transparent {
+      @apply bg-transparent border-b border-white/10;
+    }
+
+    .navbar-solid {
+      @apply bg-navy/95 backdrop-blur-md border-b border-white/10;
+    }
+  }
+
+  @layer utilities {
+    .animate-fade-up {
+      animation: fadeUp 0.6s ease-out forwards;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+  }
